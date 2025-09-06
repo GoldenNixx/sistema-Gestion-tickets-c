@@ -1,33 +1,33 @@
-En este *repl* puedes encontrar varios ejemplos que te pueden ayudar con las tareas de estructura.
+# Sistema de Gestión de Tickets de Soporte
 
-## Código de Ejemplo (tarea1)
-Para ejecutar el ejemplo tarea1 primero debemos compilar (en la carpeta raíz)
-````
-gcc tdas/*.c tarea1.c -Wno-unused-result -o tarea1
-````
+Este proyecto es una aplicación de consola desarrollada en C para administrar tickets de soporte técnico utilizando una lista enlazada como estructura de datos principal.
 
-Y luego ejecutar:
-````
-./tarea1
-````
+## Cómo Compilar y Ejecutar
 
-## TDAs
-En la carpeta `tdas` se encuentran implementados distintos TDAs que puedes utilizar (lista, pila, cola, cola con prioridad y mapas). 
+El proyecto está estructurado con el código principal en `main.c` y los Tipos de Datos Abstractos (TDAs) en la carpeta `tdas/`.
 
-Las implementaciones no son las más eficientes (todas usan como estructura de datos una **lista enlazada**), por lo que puedes reemplazarlas por las que has realizado en los labs.
+### Pasos para Compilar
+1.  Abre una terminal en la raíz de la carpeta del proyecto.
+2.  Ejecuta el siguiente comando para compilar todos los archivos necesarios:
 
-## Otros códigos (en carpeta examples)
-Para ejecutar los distintos ejemplos que hay en la carpeta `examples`, primero debes compilarlos. Si estamos en la carpeta raíz:
-````
-gcc tdas/*.c examples/example2_menu.c -Wno-unused-result -o example
-````
-Y luego ejecutarlos:
-````
-./example
-````
+    ```sh
+    gcc main.c tdas/list.c tdas/extra.c -o ticket_system -I.
+    ```
 
-Se incluyen los siguientes ejemplos:
-* `example1_list`: Uso del TDA Lista, inserción y eliminación de elementos.
-* `example2_menu`: Ejemplo de menú con submenús.
-* `example3_readcsv`: Ejemplo de lectura desde un archivo csv y almacenamiento en datos estructurados.
-* `example4_map`: Ejemplo de uso del TDA mapa.
+### Pasos para Ejecutar
+Una vez compilado, ejecuta el programa con el siguiente comando:
+
+    ```sh
+    ./ticket_system
+    ```
+
+## Flujo de Prueba Sugerido
+Para verificar que todas las funcionalidades operan correctamente, sigue estos pasos:
+
+1.  **Paso A:** Usa la opción `1` para registrar 3 tickets (ej: ID 101, 102, 103).
+2.  **Paso B:** Usa la opción `3` para ver que están todos ahí con prioridad "Bajo".
+3.  **Paso C:** Usa la opción `2` para cambiar la prioridad del ticket 102 a "Alto".
+4.  **Paso D:** Usa la opción `3` de nuevo. Ahora deberías ver que el ticket 102 aparece primero en la lista.
+5.  **Paso E:** Usa la opción `4` (Atender). Debería procesar y eliminar el ticket 102 (el de prioridad alta).
+6.  **Paso F:** Usa la opción `3` una última vez. Verás que el ticket 102 ya no está en la lista.
+7.  **Paso G:** Usa la opción `5` para buscar el ticket 101 y ver sus detalles.
