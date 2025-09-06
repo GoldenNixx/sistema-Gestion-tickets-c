@@ -63,7 +63,7 @@ Prioridad stringAPrioridad(const char* str) {
 }
 
 // =================================================================
-//      FUNCIONES DEL MENÚ (AHORA TODAS IMPLEMENTADAS)
+//      FUNCIONES DEL MENÚ 
 // =================================================================
 
 void mostrarMenu() {
